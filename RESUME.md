@@ -60,3 +60,28 @@ Pins (12): 1 New York, 2 Reko Diq, 3 Banjul, 4 Hormuz, 5 Tirupati, 6 New Delhi, 
 - Known cosmetic quirk (inherited from the 5 Dec template): the "AMERICAS 1" overflow label below the region bar crosses the footer rule by 1px; text remains legible.
 - The lead-head line advance was fixed (18 -> 22px at scale 3) because the template overlapped the two head lines; lead deck trimmed to 4 lines to keep the scene inside its box.
 - NOT bundled, NOT submitted. No bundle, no /api/me check — that is the reviser's/submitter's job.
+
+## REVISION — reviser (6 Dec 2026, ~02:00 WIB)
+
+- Reviser session id: ee1e82aa-6b40-433a-b0ad-a3204c00e78c
+- HEAD: 45e52ece7db803f4601c0249f92ed296302de718 (code revision commit; RESUME.md committed separately after it, final HEAD verified on the remote)
+- Render: entry.png 1024x1024, 47,494 bytes, sha256 5e49d67f77ffd22b426030fefa7cb7cf4a9da8587ba7995a75d4186ab62d4c0a
+- Verified: CPython 3.13.0, exit 0, byte-identical across 2 clean-dir runs, mode 0644, stdlib only. Visual + pixel check passed (footer rule solid, AMERICAS 1 label ends row 956, rule at 958; footer last line ends row 1017, bottom bar at 1020; no ink in ALSO column gaps; pin 22 red at Yaounde).
+
+### Date verification of flagged items 20-24, 32, 33 (live search, 6 Dec 2026)
+- 20 Eisenkot: AP piece is 3 Dec (accusations Wednesday; close to forming). REFRAMED on the Dec 6 deadline itself (AP/Reuters: "has until Dec. 6") — "Eisenkot faces Dec 6 deadline to form govt", AP. Old framing moved to LEFT OUT as 3 Dec.
+- 21 Shadow fleet: Paris conference was 4 Dec (AP, published Dec 4 09:58 EST). REPLACED with "Burgas to unveil Eurovision 2027 plans" — BNT press conference Sunday 6 Dec (EurovisionFun, reported 4-5 Dec). Old framing to LEFT OUT as 4 Dec.
+- 22 Congo: AP piece dated 4 Dec (anniversary of the 4 Dec 2025 peace deal). REPLACED with "Colombe host Simba in Yaounde, CAF CL" — CAF Champions League, Sunday 6 Dec 16:00 GMT, Yaounde (Voice of Nigeria). Pin 22 moved Kinshasa -> Yaounde (11.5167, 3.8667). Old framing to LEFT OUT as 4 Dec.
+- 23 Kenya helicopter: crash was Friday 4 Dec, NPS statement Saturday 5 Dec. REPLACED with "FIBA 3x3 Africa Cup ends Sunday in Madagascar" — final day Sunday 6 Dec, Antananarivo (Freela News). Old framing to LEFT OUT as 4 Dec.
+- 24 Fujairah tanker: first attack Friday 4 Dec (UKMTO Warning 230-26), second Saturday 5 Dec (MT Desh Viraat). REPLACED with "Saudi Division 1: four ties on Sunday" — four fixtures 6 Dec (Flashscore). Region stays MID EAST. Old framing to LEFT OUT as 4 Dec.
+- 32 Somalia: committee appointed after Saturday 5 Dec chaos; appointment decision dated 3 Dec. REPLACED with "Luanda derby: Wiliete host Petro, CAF CL" — CAF Champions League, Sunday 6 Dec 16:00 GMT, Luanda (Voice of Nigeria). Old framing to LEFT OUT as 5 Dec.
+- 33 Vatican: report published Thursday 3 Dec (Pontifical Commission, 192-page report, 24,000 reports). REPLACED with "Atletico vs Real Betis, Sunday 20:00 GMT" — LaLiga, Sunday 6 Dec (SNA). Old framing to LEFT OUT as 3 Dec.
+- Chess (34): game number still NOT stated — 5 Dec entry says game 9 drawn, 6 Dec Jagran says game 8 drawn, conflict unresolved.
+- Counts unchanged: still 36 stories; regions ASIA 14, EUROPE 8, AFRICA 5, WORLD 5, AMERICAS 1, MID EAST 3.
+
+### Other changes by the reviser
+- Region bar moved up 4px (y 934 -> 930) and overflow labels drawn 2px below the bar instead of 4px, so the "AMERICAS 1" label now clears the footer rule (was crossing it by 1px).
+- DATE CHECK footer wording tightened: "Every story on this page is a Sunday 6 December 2026 development, first reported on 6 December, or scheduled for 6 December."
+- Footer Sources line updated (drops The Age, MEE; adds Eurovision, VON, SNA, Freela, Flashscore; "Prem League" / "Hindu" abbreviated to fit one line, ends x=999).
+- LEFT OUT now 27 items (was 20): the 7 superseded framings added with true dates; entries compressed to terse form so the list still fits 4 lines ending row 1017.
+- NOT bundled, NOT submitted. No bundle, no /api/me check.
