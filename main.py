@@ -10,6 +10,14 @@ with a drawn Bitcoin chart scene, two second stories, a world map with
 twelve numbered pins and its key, eight mid stories with flat icons, the
 day's timeline in UTC, the numbered ALSO list, the day in numbers, the
 stories-by-region bar, and a date-check footer naming what was left out.
+
+Revision (reviser session): items 20-24, 32, 33 were re-verified against
+live 6 Dec 2026 sources. Item 20 reframed on the Dec 6 deadline itself;
+items 21, 22, 23, 24, 32, 33 replaced with stories pinned to 6 Dec
+(Burgas Eurovision briefing, two CAF Champions League ties, FIBA 3x3
+Africa Cup final day, Saudi Division 1 fixtures, LaLiga). The seven
+superseded framings moved to LEFT OUT with their true dates. The region
+bar moved up 4px so its overflow label clears the footer rule.
 """
 
 import math
@@ -1027,12 +1035,13 @@ ALSO = [
     (17, "Everton vs Fulham, 14:00 GMT today", "Premier League"),
     (18, "Newcastle vs Sunderland, Tyne-Wear derby", "Premier League"),
     (19, "Arsenal lead table on 30 pts, 4 clear of City", "OG"),
-    (20, "Eisenkot still working on forming Israeli govt", "AP"),
-    (21, "Europe vows tougher Russia shadow-fleet curbs", "AP"),
-    (22, "Congo rebel violence rages on, a year after deal", "AP"),
-    (23, "Kenya police helicopter crash-lands, all survive", "The Age"),
-    (24, "Oil tanker catches fire off Fujairah, crew hurt",
-     "Middle East Eye"),
+    (20, "Eisenkot faces Dec 6 deadline to form govt", "AP"),
+    (21, "Burgas to unveil Eurovision 2027 plans", "EurovisionFun"),
+    (22, "Colombe host Simba in Yaounde, CAF CL",
+     "Voice of Nigeria"),
+    (23, "FIBA 3x3 Africa Cup ends Sunday in Madagascar",
+     "Freela News"),
+    (24, "Saudi Division 1: four ties on Sunday", "Flashscore"),
     (25, "India rebuts Bangladesh interference claims",
      "Times News Now"),
     (26, "Finland marks Independence Day", "Calendar"),
@@ -1042,8 +1051,9 @@ ALSO = [
     (30, "Modi confers President's Medals for service", "PIB"),
     (31, "DGP meet weighs AI, space tech, cyber security",
      "Hindu BusinessLine"),
-    (32, "Somalia committee begins electoral-law review", "europesays"),
-    (33, "Vatican report: nuns, friars abused by superiors", "wh.news"),
+    (32, "Luanda derby: Wiliete host Petro, CAF CL",
+     "Voice of Nigeria"),
+    (33, "Atletico vs Real Betis, Sunday 20:00 GMT", "SNA"),
     (34, "Gukesh vs Sindarov: Sindarov leads 5.5-3.5", "The Hindu"),
     (35, "Bitcoin ETFs bled $6.2bn in November", "TradingView"),
     (36, "Bitcoin down 24% in December's first 4 days", "TradingView"),
@@ -1081,7 +1091,7 @@ PINS = [
     ("WASHINGTON", -77.0369, 38.9072, 10, (-14, 12)),
     ("OTTAWA", -75.6972, 45.4215, 12, (16, -12)),
     ("MADURAI", 78.1198, 9.9252, 15, (0, 14)),
-    ("KINSHASA", -15.2663, -4.4419, 22, (18, 0)),
+    ("YAOUNDE", 11.5167, 3.8667, 22, (0, 0)),
 ]
 
 MAP_X, MAP_Y, MAP_W, MAP_H = 16, 302, 632, 122
@@ -1247,7 +1257,7 @@ def render_numbers(cv):
 
 
 def render_regions(cv):
-    y = 934
+    y = 930
     cv.draw_text(16, y + 6, "STORIES BY REGION", 1, PAL["ink"])
     bx, bw, bh = 140, 868, 18
     total = sum(n for _name, n, _c in REGIONS)
@@ -1264,34 +1274,37 @@ def render_regions(cv):
         x += wseg
     cv.border(bx, y, bw, bh, PAL["ink"], 1)
     for sx, sw, tag, colour in overflow:
-        cv.draw_text_c(sx + sw // 2, y + bh + 4, tag, 1, PAL[colour])
+        cv.draw_text_c(sx + sw // 2, y + bh + 2, tag, 1, PAL[colour])
 
 
 def render_footer(cv):
     y = 958
     cv.hrule(16, y, 992, PAL["ink"])
     cv.draw_text(16, y + 4, "DATE CHECK: Every story on this page is a "
-                            "Sunday 6 December 2026 development, or was "
-                            "first reported in the 6 December news cycle.",
+                            "Sunday 6 December 2026 development, first "
+                            "reported on 6 December, or scheduled for "
+                            "6 December.",
                  1, PAL["ink"])
     cv.draw_text(16, y + 12, "HOW SURE: CONFIRMED = 2+ MAJOR OUTLETS  |  "
                              "OFFICIAL = ON THE RECORD  |  REPORTED = 1 "
                              "OUTLET", 1, PAL["ink"])
     cv.draw_text(16, y + 20, "Sources: Finnhub, TradingView, Reuters, Al "
                              "Jazeera, AP, Anadolu, CNN, Daily Jagran, PIB, "
-                             "Premier League, The Hindu, ThisDay, The Age, "
-                             "MEE, Times News Now, CAF.", 1, PAL["soft"])
-    left_out = ("LEFT OUT AS OTHER DAYS' NEWS: Buffett dies, 96 - 1 Dec; "
-                "Caine dies, 93 - 1 Dec; Havana leaflets - 1 Dec; "
-                "billionaires pass 3,000 - 3 Dec; El Nino warning - 3 Dec; "
-                "Nepal toll 5,366 - 3 Dec; Gonzalez returns - 3 Dec; Gaza "
-                "force 500 in 60 days - 3 Dec; Waltz named press secretary "
-                "- 4 Dec; Bolton jailed 6 months - 4 Dec; F-16 crashes - "
-                "4 Dec; UN nuclear call - 4 Dec; Bitcoin crashes to "
-                "$42,000 - 4 Dec; Reko Diq attack begins - 5 Dec; Gambia "
-                "votes - 5 Dec; Fujian fire kills 26 - 5 Dec; Satoshi 50 "
-                "BTC moves - 5 Dec; Indonesia $194bn pipeline - 5 Dec; "
-                "MI6 AI warning - 5 Dec; Monet centenary - 5 Dec.")
+                             "Prem League, Hindu, ThisDay, CAF, Eurovision, "
+                             "VON, SNA, Freela, Flashscore.", 1, PAL["soft"])
+    left_out = ("LEFT OUT AS OTHER DAYS' NEWS: Buffett 1 Dec; Caine 1 "
+                "Dec; Havana leaflets 1 Dec; billionaires 3,000 3 Dec; "
+                "El Nino warning 3 Dec; Nepal toll 5,366 3 Dec; "
+                "Gonzalez returns 3 Dec; Gaza force 3 Dec; Vatican "
+                "abuse report 3 Dec; Eisenkot close 3 Dec; Waltz press "
+                "secretary 4 Dec; Bolton jailed 4 Dec; F-16 crash 4 "
+                "Dec; UN nuclear call 4 Dec; BTC crash $42,000 4 Dec; "
+                "shadow-fleet vow 4 Dec; Congo violence 4 Dec; Kenya "
+                "chopper crash 4 Dec; Fujairah tanker fire 4 Dec; Reko "
+                "Diq attack begins 5 Dec; Gambia votes 5 Dec; Fujian "
+                "fire 5 Dec; Satoshi 50 BTC 5 Dec; Indonesia $194bn 5 "
+                "Dec; MI6 AI warning 5 Dec; Monet centenary 5 Dec; "
+                "Somalia committee named 5 Dec.")
     for i, ln in enumerate(wrap_text(left_out, 165)):
         cv.draw_text(16, y + 28 + i * 8, ln, 1, PAL["soft"])
 
